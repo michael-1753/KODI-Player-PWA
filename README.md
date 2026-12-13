@@ -13,6 +13,7 @@ Ein mobiler Streaming-Client für die Musikbibliothek eines Kodi-Servers. Die Ap
 ## Hinweise
 
 - Kodi-Webserver und die verwendete Audiowiedergabe müssen vom Smartphone im lokalen WLAN erreichbar sein. Bei Browsern, die HTTP Basic-Auth für Audio-URLs blockieren, Kodi-Webserver-Zugangsdaten testweise deaktivieren und den Zugriff auf das vertrauenswürdige lokale WLAN beschränken.
+- **Entwicklung mit VS Code Live Server:** Live Server und Kodi haben unterschiedliche Origins (Host/Port). Browser blockieren den JSON-RPC-Aufruf dann ohne passende CORS-Freigaben von Kodi; HTTP statt HTTPS ändert daran nichts. Für einen schnellen Test die App-Dateien im Kodi-Webserver-Verzeichnis bereitstellen und `http://<Kodi-IP>:<Port>/` aufrufen. Alternativ einen lokalen Reverse-Proxy mit CORS-Unterstützung verwenden. Kein `no-cors`-Modus: damit kann die App die JSON-RPC-Antwort nicht lesen.
 - Service Worker werden nur von HTTPS oder `localhost` unterstützt. Auf Kodi über lokales HTTP stehen daher nicht zwingend App-Shell-Caching und PWA-Installationsfunktionen zur Verfügung. Metadaten und geladene Cover werden separat in IndexedDB gespeichert.
 - MP3-Dateien werden nicht lokal zwischengespeichert. Die Kodi-Bibliothek enthält den lokalen Suchindex; Cover werden beim ersten Abruf als Blob im IndexedDB-Cache abgelegt.
 - Kodi-JSON-RPC muss im Webserver verfügbar sein. Für den Zugriff außerhalb desselben Origins können zusätzliche CORS-Regeln nötig sein; empfohlen ist das Hosting direkt aus dem Kodi-Webserver-Verzeichnis.

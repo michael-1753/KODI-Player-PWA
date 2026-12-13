@@ -153,7 +153,12 @@
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params: params || {} })
       });
     } catch (error) {
-      throw new Error(`Kodi ist nicht erreichbar (${error.message}). Prüfe WLAN, Adresse und Webserver-Einstellungen.`);
+      const kodiOrigin = new URL(baseUrl()).origin;
+      const pageOrigin = window.location.origin;
+      const browserHint = pageOrigin !== kodiOrigin
+        ? ` Die App läuft unter ${pageOrigin}, Kodi aber unter ${kodiOrigin}. Das ist Cross-Origin; der Browser benötigt dafür CORS-Freigaben von Kodi. Am einfachsten die App-Dateien direkt vom Kodi-Webserver öffnen (http://${state.config.host}:${state.config.port}/).`
+        : "";
+      throw new Error(`Kodi-Anfrage fehlgeschlagen (${error.message}). Prüfe WLAN, Adresse, Port und Kodi-Webserver.${browserHint}`);
     }
     if (!response.ok) {
       if (response.status === 401) throw new Error("Kodi hat die Anmeldung abgelehnt. Bitte Zugangsdaten prüfen.");
