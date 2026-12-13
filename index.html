@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Musikstreaming von deinem lokalen Kodi-Server">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Kodi Music">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Kodi Music</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">DEINE MUSIK</p>
+      <h1 id="page-title">Künstler</h1>
+    </div>
+    <button class="icon-button" id="settings-open" aria-label="Einstellungen" title="Einstellungen">⚙</button>
+  </header>
+
+  <main>
+    <label class="search-box" for="global-search">
+      <span aria-hidden="true">⌕</span>
+      <input id="global-search" type="search" placeholder="Künstler, Alben oder Titel suchen" autocomplete="off">
+      <button id="clear-search" class="clear-search" aria-label="Suche löschen" hidden>×</button>
+    </label>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <section id="content" class="content" aria-label="Musikbibliothek"></section>
+  </main>
+
+  <section id="mini-player" class="mini-player" aria-label="Aktuelle Wiedergabe">
+    <img id="mini-cover" src="icon.svg" alt="" class="mini-cover">
+    <button id="mini-details" class="mini-details" aria-label="Player öffnen">
+      <span id="mini-title" class="mini-title">Noch nichts ausgewählt</span>
+      <span id="mini-subtitle" class="mini-subtitle">Kodi Music</span>
+    </button>
+    <button id="mini-play" class="player-control" aria-label="Wiedergabe starten">▶</button>
+    <audio id="audio" preload="none"></audio>
+  </section>
+
+  <nav class="bottom-nav" aria-label="Hauptnavigation">
+    <button data-view="artists" class="nav-item active"><span>♬</span>Künstler</button>
+    <button data-view="albums" class="nav-item"><span>▦</span>Alben</button>
+    <button data-view="songs" class="nav-item"><span>♫</span>Titel</button>
+    <button data-view="playlists" class="nav-item"><span>☷</span>Playlisten</button>
+    <button data-view="folders" class="nav-item"><span>▤</span>Ordner</button>
+  </nav>
+
+  <section id="player-screen" class="player-screen" aria-label="Vollbild-Player" hidden>
+    <div class="player-top">
+      <button id="player-close" class="icon-button" aria-label="Player schließen">⌄</button>
+      <span>WIEDERGABE</span>
+      <span class="player-top-spacer"></span>
+    </div>
+    <img id="player-cover" src="icon.svg" alt="Albumcover" class="player-cover">
+    <div class="player-metadata">
+      <div class="player-text">
+        <h2 id="player-title">Noch nichts ausgewählt</h2>
+        <p id="player-subtitle">Kodi Music</p>
+      </div>
+      <span id="player-album" class="player-album"></span>
+    </div>
+    <input id="seek" class="seek" type="range" min="0" max="1000" value="0" aria-label="Wiedergabeposition">
+    <div class="time-row"><span id="elapsed">0:00</span><span id="remaining">0:00</span></div>
+    <div class="player-controls">
+      <button id="previous" class="player-control large" aria-label="Vorheriger Titel">|◀</button>
+      <button id="full-play" class="play-main" aria-label="Wiedergabe starten">▶</button>
+      <button id="next" class="player-control large" aria-label="Nächster Titel">▶|</button>
+    </div>
+    <p id="player-message" class="player-message"></p>
+  </section>
+
+  <dialog id="settings-dialog" class="settings-dialog">
+    <form id="settings-form" method="dialog">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">VERBINDUNG</p><h2>Kodi-Server</h2></div>
+        <button type="button" class="icon-button" id="settings-close" aria-label="Schließen">×</button>
+      </div>
+      <label>IP-Adresse oder Hostname<input name="host" required placeholder="192.168.1.10" autocomplete="url"></label>
+      <label>Port<input name="port" type="number" min="1" max="65535" value="8080" required></label>
+      <label>Benutzername<input name="username" autocomplete="username"></label>
+      <label>Passwort<input name="password" type="password" autocomplete="current-password"></label>
+      <button class="primary-button" type="submit">Verbindung speichern</button>
+    </form>
+    <div class="cache-tools">
+      <h3>Offline verfügbare Daten</h3>
+      <p>Künstler, Alben, Titel und geladene Cover werden lokal gespeichert. Musikdateien werden nicht heruntergeladen.</p>
+      <button id="refresh-library" class="secondary-button" type="button">Datenbank aktualisieren</button>
+      <p id="cache-status" class="muted"></p>
+      <p id="sw-status" class="muted"></p>
+    </div>
+    <p class="privacy-note">Zugangsdaten werden nur in diesem Browser gespeichert. Für Streaming wird Kodi über HTTP angesprochen.</p>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
